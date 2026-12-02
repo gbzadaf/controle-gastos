@@ -45,6 +45,12 @@ public class DespesaController {
 
     }
 
+    @GetMapping("/{id}")
+    public DespesaResponse buscarPorId(@PathVariable UUID id) {
+        return service.buscarPorId(id);
+
+    }
+
     @GetMapping("/total")
     public TotalResponse total() {
         return service.total();

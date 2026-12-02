@@ -17,6 +17,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -95,6 +96,31 @@ public class DespesaServiceTest {
         verify(despesaRepository).findAllByOrderByDataDesc();
         verify(despesaRepository, never()).findByCategoriaOrderByDataDesc(any());
 
+    }
+
+    @Test
+    void deveBuscarDespesaPorId() {
+        UUID id = UUID.randomUUID();
+        Despesa despesa = Despesa.builder()
+                .descricao("Farinha")
+                .valor(new BigDecimal("100.00"))
+                .categoria(Categoria.MERCADORIAS)
+                .data(LocalDate.now())
+                .build();
+        when(despesaRepository.findById(id)).thenReturn(Optional.of(despesa));
+
+        DespesaResponse response = despesaService.buscarPorId(id);
+
+        assertThat(response.descricao()).isEqualTo("Farinha");
+    }
+
+    @Test
+    void deveLancarExcecaoAoBuscarIdInexistente() {
+        UUID id = UUID.randomUUID();
+        when(despesaRepository.findById(id)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> despesaService.buscarPorId(id))
+                .isInstanceOf(DespesaNaoEncontradaException.class);
     }
 
 }

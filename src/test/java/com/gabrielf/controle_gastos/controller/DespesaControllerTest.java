@@ -114,4 +114,26 @@ public class DespesaControllerTest {
 
     }
 
+    @Test
+    void deveRetornar200AoBuscarPorId() throws Exception {
+        UUID id = UUID.randomUUID();
+        when(service.buscarPorId(id)).thenReturn(new DespesaResponse(
+                id, "Farinha", new BigDecimal("100.00"),
+                Categoria.MERCADORIAS, LocalDate.of(2026, 1, 10), null));
+
+        mockMvc.perform(get(BASE_URL + "/{id}", id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(id.toString()));
+
+    }
+
+    @Test
+    void deveRetornar404AoBuscarIdInexistente() throws Exception {
+        UUID id = UUID.randomUUID();
+        when(service.buscarPorId(id)).thenThrow(new DespesaNaoEncontradaException(id));
+
+        mockMvc.perform(get(BASE_URL + "/{id}", id))
+                .andExpect(status().isNotFound());
+    }
+
 }

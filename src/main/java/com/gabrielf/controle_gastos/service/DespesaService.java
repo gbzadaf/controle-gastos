@@ -53,6 +53,13 @@ public class DespesaService {
 
     }
 
+    public DespesaResponse buscarPorId(UUID id) {
+        return despesaRepository.findById(id)
+                .map(DespesaResponse::from)
+                .orElseThrow(() -> new DespesaNaoEncontradaException(id));
+
+    }
+
     @Transactional
     public void excluir(UUID id) {
         if (!despesaRepository.existsById(id)) {
