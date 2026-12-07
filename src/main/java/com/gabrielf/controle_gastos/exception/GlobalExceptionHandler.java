@@ -58,6 +58,13 @@ public class GlobalExceptionHandler {
 
     }
 
+    @ExceptionHandler(CredenciaisInvalidasException.class)
+    public ResponseEntity<ErroResponse> credenciaisInvalidas(CredenciaisInvalidasException ex) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(ErroResponse.of(401, "Não autorizado", ex.getMessage(), List.of()));
+
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErroResponse> inesperado(Exception ex) {
         log.error("Erro inesperado", ex);

@@ -9,3 +9,8 @@ spring:
     console:
       enabled: true
       path: /h2-console
+app:
+  security:
+    username: admin
+    password: dev123
+    jwt-secret: segredo-apenas-para-desenvolvimento-com-mais-de-32-caracteres
