@@ -8,3 +8,6 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: true
+app:
+  security:
+    jwt-expiration-minutes: 60
