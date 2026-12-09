@@ -39,4 +39,14 @@ public class AuthFluxoIntegrationTest {
                 .andExpect(status().isUnauthorized());
 
     }
+
+    @Test
+    void documentacaoDeveSerPublicaMasEndpointsContinuamProtegidos() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/v1/despesas"))
+                .andExpect(status().isUnauthorized());
+
+    }
 }
