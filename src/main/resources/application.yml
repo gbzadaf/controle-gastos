@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: controle-gastos
+  profiles:
+    default: dev
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+app:
+  security:
+    jwt-expiration-minutes: 60
